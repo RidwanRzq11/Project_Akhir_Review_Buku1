@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERD – Readify Review Database</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1e2d45;
+    --text: #e2e8f0;
+    --muted: #8898aa;
+    --blue: #3b82f6;
+    --green: #10b981;
+    --orange: #f59e0b;
+    --purple: #8b5cf6;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* Header */
+  header { text-align: center; margin-bottom: 48px; }
+  header .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #1e3a5f, #1e2d45);
+    border: 1px solid var(--blue);
+    color: var(--blue);
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 16px;
+  }
+  header h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    background: linear-gradient(135deg, #60a5fa, #818cf8);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+  header p { color: var(--muted); font-size: 15px; }
+
+  /* ERD Image */
+  .erd-img-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 48px;
+    text-align: center;
+  }
+  .erd-img-wrap img {
+    width: 100%; border-radius: 10px;
+    box-shadow: 0 0 40px rgba(59,130,246,0.15);
+  }
+  .erd-img-wrap p {
+    margin-top: 12px; color: var(--muted); font-size: 13px;
+  }
+
+  /* Section */
+  section { margin-bottom: 48px; }
+  .section-title {
+    font-size: 20px; font-weight: 700;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+
+  /* Summary table */
+  .summary-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 16px; margin-bottom: 40px;
+  }
+  .summary-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    border-top: 3px solid var(--accent);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .summary-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+  .summary-card h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px; font-weight: 600;
+    color: var(--accent); margin-bottom: 6px;
+  }
+  .summary-card p { font-size: 13px; color: var(--muted); }
+
+  /* Table block */
+  .table-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .table-block-header {
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .table-block-header .icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .table-block-header h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 17px; font-weight: 600;
+  }
+  .table-block-header p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    background: var(--surface2);
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--muted);
+    padding: 10px 16px; text-align: left;
+  }
+  td {
+    padding: 10px 16px; font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface2); }
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; background: #0f172a;
+    padding: 2px 6px; border-radius: 4px;
+    color: #93c5fd;
+  }
+  .badge-pk { background: #1c3a2a; color: var(--green); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .badge-fk { background: #1e2a4a; color: var(--blue);  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .badge-uq { background: #2d1e4a; color: var(--purple);font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .note {
+    background: #0f1e35; border-left: 3px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px; font-size: 13px; color: var(--muted);
+    margin: 16px 0;
+  }
+  .note strong { color: var(--text); }
+
+  /* Relations */
+  .rel-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap: 16px;
+  }
+  .rel-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .rel-card .tables {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 14px;
+  }
+  .rel-card .arrow { color: var(--muted); font-size: 18px; }
+  .rel-card .type { font-size: 12px; color: var(--orange); font-weight: 600; }
+  .rel-card .desc { font-size: 12px; color: var(--muted); }
+
+  /* Security */
+  .sec-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    gap: 16px;
+  }
+  .sec-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px;
+  }
+  .sec-card .icon { font-size: 22px; margin-bottom: 8px; }
+  .sec-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .sec-card p { font-size: 12px; color: var(--muted); }
+
+  footer {
+    text-align: center; padding: 32px 0 0;
+    color: var(--muted); font-size: 12px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="badge">📐 Dokumentasi Database</div>
+    <h1>Entity Relationship Diagram</h1>
+    <p>Readify Review — <code>readify_review_db</code> &nbsp;|&nbsp; 4 Tabel &nbsp;|&nbsp; InnoDB &nbsp;|&nbsp; utf8mb4</p>
+  </header>
+
+  <!-- ERD Image -->
+  <div class="erd-img-wrap">
+    <img src="readify_erd.png" alt="ERD Readify Review Database">
+    <p>🖼️ ERD Visual — Readify Review Database (Generated)</p>
+  </div>
+
+  <!-- Overview Cards -->
+  <section>
+    <div class="section-title">
+      <div class="dot" style="background:var(--blue)"></div>
+      Gambaran Umum Tabel
+    </div>
+    <div class="summary-grid">
+      <div class="summary-card" style="--accent: var(--blue)">
+        <h3>users</h3>
+        <p>Data akun pengguna &amp; admin platform Readify</p>
+      </div>
+      <div class="summary-card" style="--accent: var(--green)">
+        <h3>books</h3>
+        <p>Katalog buku yang dikelola oleh admin</p>
+      </div>
+      <div class="summary-card" style="--accent: var(--orange)">
+        <h3>reviews</h3>
+        <p>Ulasan &amp; rating buku dari pengguna</p>
+      </div>
+      <div class="summary-card" style="--accent: var(--purple)">
+        <h3>wishlist</h3>
+        <p>Daftar buku favorit yang disimpan pengguna</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Table: users -->
+  <section>
+    <div class="section-title">
+      <div class="dot" style="background:var(--blue)"></div>
+      Detail Tabel
+    </div>
+
+    <div class="table-block">
+      <div class="table-block-header">
+        <div class="icon" style="background:#1e3a5f">👤</div>
+        <div>
+          <h3 style="color:var(--blue)">users</h3>
+          <p>Data akun pengguna dan admin</p>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>Kolom</th><th>Tipe Data</th><th>Key</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>INT</td><td><span class="badge-pk">PK</span></td><td>Identitas unik, auto increment</td></tr>
+          <tr><td><code>username</code></td><td>VARCHAR(50)</td><td><span class="badge-uq">UQ</span></td><td>Nama pengguna, tidak boleh duplikat</td></tr>
+          <tr><td><code>email</code></td><td>VARCHAR(100)</td><td><span class="badge-uq">UQ</span></td><td>Email unik, disimpan lowercase</td></tr>
+          <tr><td><code>password</code></td><td>VARCHAR(255)</td><td>—</td><td>Hash bcrypt, bukan plaintext</td></tr>
+          <tr><td><code>role</code></td><td>ENUM('admin','user')</td><td>—</td><td>Peran di sistem, default: user</td></tr>
+          <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>—</td><td>Waktu akun dibuat (auto)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table: books -->
+    <div class="table-block">
+      <div class="table-block-header">
+        <div class="icon" style="background:#0d2e20">📚</div>
+        <div>
+          <h3 style="color:var(--green)">books</h3>
+          <p>Katalog buku, dikelola admin</p>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>Kolom</th><th>Tipe Data</th><th>Key</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>INT</td><td><span class="badge-pk">PK</span></td><td>Identitas unik buku</td></tr>
+          <tr><td><code>title</code></td><td>VARCHAR(255)</td><td><span class="badge-uq">UQ*</span></td><td>Judul buku</td></tr>
+          <tr><td><code>author</code></td><td>VARCHAR(150)</td><td><span class="badge-uq">UQ*</span></td><td>Nama pengarang</td></tr>
+          <tr><td><code>category</code></td><td>VARCHAR(100)</td><td>IDX</td><td>Kategori / genre buku</td></tr>
+          <tr><td><code>description</code></td><td>TEXT</td><td>—</td><td>Sinopsis (opsional)</td></tr>
+          <tr><td><code>cover_url</code></td><td>VARCHAR(500)</td><td>—</td><td>URL cover dari internet</td></tr>
+          <tr><td><code>cover_image</code></td><td>VARCHAR(255)</td><td>—</td><td>Nama file cover lokal (prioritas)</td></tr>
+          <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>IDX</td><td>Waktu ditambahkan</td></tr>
+        </tbody>
+      </table>
+      <div style="padding:12px 16px">
+        <div class="note"><strong>* Composite Unique:</strong> <code>uq_book_title_author(title, author)</code> — kombinasi judul + pengarang harus unik.</div>
+      </div>
+    </div>
+
+    <!-- Table: reviews -->
+    <div class="table-block">
+      <div class="table-block-header">
+        <div class="icon" style="background:#2d1f05">⭐</div>
+        <div>
+          <h3 style="color:var(--orange)">reviews</h3>
+          <p>Ulasan &amp; rating buku dari pengguna</p>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>Kolom</th><th>Tipe Data</th><th>Key</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>INT</td><td><span class="badge-pk">PK</span></td><td>Identitas unik ulasan</td></tr>
+          <tr><td><code>user_id</code></td><td>INT</td><td><span class="badge-fk">FK</span></td><td>Referensi ke <code>users.id</code> (CASCADE)</td></tr>
+          <tr><td><code>book_id</code></td><td>INT</td><td><span class="badge-fk">FK</span> IDX</td><td>Referensi ke <code>books.id</code> (CASCADE)</td></tr>
+          <tr><td><code>review</code></td><td>TEXT</td><td>—</td><td>Isi teks ulasan</td></tr>
+          <tr><td><code>rating</code></td><td>TINYINT(1)</td><td>—</td><td>Nilai 1–5 bintang (CHECK constraint)</td></tr>
+          <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>—</td><td>Waktu ulasan dikirim</td></tr>
+        </tbody>
+      </table>
+      <div style="padding:12px 16px">
+        <div class="note"><strong>Unique:</strong> <code>unique_review(user_id, book_id)</code> — satu user hanya bisa memberi satu ulasan per buku.</div>
+      </div>
+    </div>
+
+    <!-- Table: wishlist -->
+    <div class="table-block">
+      <div class="table-block-header">
+        <div class="icon" style="background:#1e1040">❤️</div>
+        <div>
+          <h3 style="color:var(--purple)">wishlist</h3>
+          <p>Daftar buku favorit pengguna</p>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>Kolom</th><th>Tipe Data</th><th>Key</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>INT</td><td><span class="badge-pk">PK</span></td><td>Identitas unik entri wishlist</td></tr>
+          <tr><td><code>user_id</code></td><td>INT</td><td><span class="badge-fk">FK</span> IDX</td><td>Referensi ke <code>users.id</code> (CASCADE)</td></tr>
+          <tr><td><code>book_id</code></td><td>INT</td><td><span class="badge-fk">FK</span></td><td>Referensi ke <code>books.id</code> (CASCADE)</td></tr>
+          <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>—</td><td>Waktu disimpan ke wishlist</td></tr>
+        </tbody>
+      </table>
+      <div style="padding:12px 16px">
+        <div class="note"><strong>Unique:</strong> <code>unique_wishlist(user_id, book_id)</code> — user tidak bisa menyimpan buku yang sama dua kali.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Relasi -->
+  <section>
+    <div class="section-title">
+      <div class="dot" style="background:var(--green)"></div>
+      Relasi Antar Tabel
+    </div>
+    <div class="rel-grid">
+      <div class="rel-card">
+        <div class="tables">
+          <span style="color:var(--blue)">users</span>
+          <span class="arrow">──&lt;</span>
+          <span style="color:var(--orange)">reviews</span>
+        </div>
+        <div class="type">One-to-Many</div>
+        <div class="desc">Satu user dapat membuat banyak ulasan. Dihubungkan via <code>user_id</code>.</div>
+      </div>
+      <div class="rel-card">
+        <div class="tables">
+          <span style="color:var(--green)">books</span>
+          <span class="arrow">──&lt;</span>
+          <span style="color:var(--orange)">reviews</span>
+        </div>
+        <div class="type">One-to-Many</div>
+        <div class="desc">Satu buku dapat menerima banyak ulasan. Dihubungkan via <code>book_id</code>.</div>
+      </div>
+      <div class="rel-card">
+        <div class="tables">
+          <span style="color:var(--blue)">users</span>
+          <span class="arrow">──&lt;</span>
+          <span style="color:var(--purple)">wishlist</span>
+        </div>
+        <div class="type">One-to-Many</div>
+        <div class="desc">Satu user dapat menyimpan banyak buku. Dihubungkan via <code>user_id</code>.</div>
+      </div>
+      <div class="rel-card">
+        <div class="tables">
+          <span style="color:var(--green)">books</span>
+          <span class="arrow">──&lt;</span>
+          <span style="color:var(--purple)">wishlist</span>
+        </div>
+        <div class="type">One-to-Many</div>
+        <div class="desc">Satu buku dapat disimpan oleh banyak user. Dihubungkan via <code>book_id</code>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security -->
+  <section>
+    <div class="section-title">
+      <div class="dot" style="background:var(--purple)"></div>
+      Fitur Keamanan &amp; Integritas
+    </div>
+    <div class="sec-grid">
+      <div class="sec-card">
+        <div class="icon">🔒</div>
+        <h4>Enkripsi Password</h4>
+        <p>Semua password di-hash dengan <code>bcrypt</code> sebelum disimpan.</p>
+      </div>
+      <div class="sec-card">
+        <div class="icon">🛡️</div>
+        <h4>Unique Constraints</h4>
+        <p>Username, email, dan kombinasi user+buku di reviews/wishlist dijamin unik.</p>
+      </div>
+      <div class="sec-card">
+        <div class="icon">🗑️</div>
+        <h4>Cascade Delete</h4>
+        <p>Hapus user/buku → semua ulasan &amp; wishlist terkait ikut terhapus otomatis.</p>
+      </div>
+      <div class="sec-card">
+        <div class="icon">⭐</div>
+        <h4>CHECK Constraint</h4>
+        <p>Rating hanya bisa bernilai antara 1 sampai 5, dijamin di level database.</p>
+      </div>
+      <div class="sec-card">
+        <div class="icon">⚡</div>
+        <h4>Index Performa</h4>
+        <p>Index pada <code>category</code>, <code>created_at</code>, <code>book_id</code>, <code>user_id</code> untuk query cepat.</p>
+      </div>
+      <div class="sec-card">
+        <div class="icon">🌐</div>
+        <h4>utf8mb4</h4>
+        <p>Mendukung semua karakter Unicode termasuk emoji &amp; bahasa Asia.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>📖 Readify Review — ERD Documentation &nbsp;|&nbsp; SMK RPL Portfolio &nbsp;|&nbsp; InnoDB · utf8mb4</p>
+    <p style="margin-top:6px">Dibuat untuk keperluan presentasi portofolio</p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>ERD Chen Notation – Readify Review</title>
+<style>
+  body { margin: 0; background: #e8ecf0; display: flex; flex-direction: column; align-items: center; padding: 30px 20px; font-family: Arial, sans-serif; }
+  h2 { margin-bottom: 20px; color: #2c3e50; font-size: 22px; }
+  .wrap { background: white; border-radius: 12px; box-shadow: 0 6px 30px rgba(0,0,0,.15); padding: 24px; overflow-x: auto; }
+  svg { display: block; }
+  .btn { margin-top: 18px; padding: 10px 24px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
+  .btn:hover { background: #2563eb; }
+</style>
+</head>
+<body>
+<h2>📐 ERD – Readify Review Database (Chen Notation)</h2>
+<div class="wrap">
+<svg id="erd" width="1100" height="730" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+<rect width="1100" height="730" fill="white"/>
+
+<!-- ======== LINES ======== -->
+<!-- Users → Membuat -->
+<line x1="178" y1="308" x2="258" y2="193" stroke="#444" stroke-width="1.8"/>
+<!-- Membuat → Reviews -->
+<line x1="348" y1="193" x2="462" y2="80" stroke="#444" stroke-width="1.8"/>
+<!-- Users → Memiliki -->
+<line x1="178" y1="322" x2="258" y2="415" stroke="#444" stroke-width="1.8"/>
+<!-- Memiliki → Wishlist -->
+<line x1="348" y1="415" x2="462" y2="468" stroke="#444" stroke-width="1.8"/>
+
+<!-- Books → Terdapat -->
+<line x1="922" y1="308" x2="842" y2="193" stroke="#444" stroke-width="1.8"/>
+<!-- Terdapat → Reviews -->
+<line x1="752" y1="193" x2="638" y2="80" stroke="#444" stroke-width="1.8"/>
+<!-- Books → Mencatat -->
+<line x1="922" y1="322" x2="842" y2="415" stroke="#444" stroke-width="1.8"/>
+<!-- Mencatat → Wishlist -->
+<line x1="752" y1="415" x2="638" y2="468" stroke="#444" stroke-width="1.8"/>
+
+<!-- Reviews → attr box (vertical) -->
+<line x1="550" y1="107" x2="550" y2="210" stroke="#444" stroke-width="1.8"/>
+<!-- Wishlist → attr box (vertical) -->
+<line x1="550" y1="495" x2="550" y2="560" stroke="#444" stroke-width="1.8"/>
+<!-- Users → attr box (vertical) -->
+<line x1="100" y1="340" x2="100" y2="432" stroke="#444" stroke-width="1.8"/>
+<!-- Books → attr box (vertical) -->
+<line x1="1000" y1="340" x2="1000" y2="432" stroke="#444" stroke-width="1.8"/>
+
+<!-- ======== CARDINALITY ======== -->
+<text x="214" y="263" font-size="15" font-weight="bold" fill="#222">1</text>
+<text x="214" y="357" font-size="15" font-weight="bold" fill="#222">1</text>
+<text x="870" y="263" font-size="15" font-weight="bold" fill="#222">1</text>
+<text x="870" y="357" font-size="15" font-weight="bold" fill="#222">1</text>
+<text x="400" y="120" font-size="15" font-weight="bold" fill="#222">N</text>
+<text x="400" y="450" font-size="15" font-weight="bold" fill="#222">N</text>
+<text x="685" y="120" font-size="15" font-weight="bold" fill="#222">N</text>
+<text x="685" y="450" font-size="15" font-weight="bold" fill="#222">N</text>
+
+<!-- ======== ENTITIES (Yellow) ======== -->
+<!-- Reviews -->
+<rect x="462" y="52" width="176" height="55" rx="10" fill="#FFD700" stroke="#C8A800" stroke-width="2.5"/>
+<text x="550" y="87" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">Reviews</text>
+
+<!-- Users -->
+<rect x="22" y="285" width="156" height="55" rx="10" fill="#FFD700" stroke="#C8A800" stroke-width="2.5"/>
+<text x="100" y="320" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">Users</text>
+
+<!-- Books -->
+<rect x="922" y="285" width="156" height="55" rx="10" fill="#FFD700" stroke="#C8A800" stroke-width="2.5"/>
+<text x="1000" y="320" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">Books</text>
+
+<!-- Wishlist -->
+<rect x="462" y="440" width="176" height="55" rx="10" fill="#FFD700" stroke="#C8A800" stroke-width="2.5"/>
+<text x="550" y="475" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">Wishlist</text>
+
+<!-- ======== DIAMONDS (Green) ======== -->
+<!-- Membuat (Users ↔ Reviews) -->
+<polygon points="303,163 348,193 303,223 258,193" fill="#27AE60" stroke="#1E8449" stroke-width="2"/>
+<text x="303" y="199" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Membuat</text>
+
+<!-- Terdapat (Books ↔ Reviews) -->
+<polygon points="797,163 842,193 797,223 752,193" fill="#27AE60" stroke="#1E8449" stroke-width="2"/>
+<text x="797" y="199" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Terdapat</text>
+
+<!-- Memiliki (Users ↔ Wishlist) -->
+<polygon points="303,385 348,415 303,445 258,415" fill="#27AE60" stroke="#1E8449" stroke-width="2"/>
+<text x="303" y="421" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Memiliki</text>
+
+<!-- Mencatat (Books ↔ Wishlist) -->
+<polygon points="797,385 842,415 797,445 752,415" fill="#27AE60" stroke="#1E8449" stroke-width="2"/>
+<text x="797" y="421" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Mencatat</text>
+
+<!-- ======== ATTR BOXES (Blue) ======== -->
+<!-- Reviews attrs (center) -->
+<rect x="468" y="210" width="164" height="145" rx="12" fill="#5B9BD5" stroke="#2E75B6" stroke-width="2"/>
+<text x="550" y="232" text-anchor="middle" font-size="13" fill="white">id (PK)</text>
+<text x="550" y="252" text-anchor="middle" font-size="13" fill="white">user_id (FK)</text>
+<text x="550" y="272" text-anchor="middle" font-size="13" fill="white">book_id (FK)</text>
+<text x="550" y="292" text-anchor="middle" font-size="13" fill="white">review</text>
+<text x="550" y="312" text-anchor="middle" font-size="13" fill="white">rating</text>
+<text x="550" y="332" text-anchor="middle" font-size="13" fill="white">created_at</text>
+<text x="550" y="348" text-anchor="middle" font-size="11" fill="#d0e8ff">UNIQUE: user_id + book_id</text>
+
+<!-- Wishlist attrs -->
+<rect x="468" y="560" width="164" height="105" rx="12" fill="#5B9BD5" stroke="#2E75B6" stroke-width="2"/>
+<text x="550" y="583" text-anchor="middle" font-size="13" fill="white">id (PK)</text>
+<text x="550" y="603" text-anchor="middle" font-size="13" fill="white">user_id (FK)</text>
+<text x="550" y="623" text-anchor="middle" font-size="13" fill="white">book_id (FK)</text>
+<text x="550" y="643" text-anchor="middle" font-size="13" fill="white">created_at</text>
+<text x="550" y="659" text-anchor="middle" font-size="11" fill="#d0e8ff">UNIQUE: user_id + book_id</text>
+
+<!-- Users attrs -->
+<rect x="15" y="432" width="170" height="185" rx="12" fill="#5B9BD5" stroke="#2E75B6" stroke-width="2"/>
+<text x="100" y="455" text-anchor="middle" font-size="13" fill="white">id (PK)</text>
+<text x="100" y="475" text-anchor="middle" font-size="13" fill="white">username (UQ)</text>
+<text x="100" y="495" text-anchor="middle" font-size="13" fill="white">email (UQ)</text>
+<text x="100" y="515" text-anchor="middle" font-size="13" fill="white">password</text>
+<text x="100" y="535" text-anchor="middle" font-size="13" fill="white">role</text>
+<text x="100" y="555" text-anchor="middle" font-size="13" fill="white">created_at</text>
+<text x="100" y="610" text-anchor="middle" font-size="11" fill="#d0e8ff">role: admin | user</text>
+
+<!-- Books attrs -->
+<rect x="915" y="432" width="170" height="215" rx="12" fill="#5B9BD5" stroke="#2E75B6" stroke-width="2"/>
+<text x="1000" y="455" text-anchor="middle" font-size="13" fill="white">id (PK)</text>
+<text x="1000" y="475" text-anchor="middle" font-size="13" fill="white">title</text>
+<text x="1000" y="495" text-anchor="middle" font-size="13" fill="white">author</text>
+<text x="1000" y="515" text-anchor="middle" font-size="13" fill="white">category</text>
+<text x="1000" y="535" text-anchor="middle" font-size="13" fill="white">description</text>
+<text x="1000" y="555" text-anchor="middle" font-size="13" fill="white">cover_url</text>
+<text x="1000" y="575" text-anchor="middle" font-size="13" fill="white">cover_image</text>
+<text x="1000" y="595" text-anchor="middle" font-size="13" fill="white">created_at</text>
+<text x="1000" y="635" text-anchor="middle" font-size="11" fill="#d0e8ff">UNIQUE: title + author</text>
+
+<!-- ======== LEGEND ======== -->
+<rect x="22" y="150" width="130" height="100" rx="8" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1.5"/>
+<text x="87" y="170" text-anchor="middle" font-size="11" font-weight="bold" fill="#555">LEGENDA</text>
+<rect x="32" y="178" width="18" height="12" rx="3" fill="#FFD700" stroke="#C8A800"/>
+<text x="56" y="189" font-size="11" fill="#333">= Entitas</text>
+<polygon points="32,202 42,195 52,202 42,209" fill="#27AE60"/>
+<text x="58" y="207" font-size="11" fill="#333">= Relasi</text>
+<rect x="32" y="216" width="18" height="12" rx="3" fill="#5B9BD5" stroke="#2E75B6"/>
+<text x="56" y="227" font-size="11" fill="#333">= Atribut</text>
+<text x="32" y="243" font-size="11" fill="#333">1/N = Kardinalitas</text>
+
+</svg>
+</div>
+<button class="btn" onclick="dl()">⬇ Download PNG</button>
+<script>
+function dl(){
+  const svg = document.getElementById('erd');
+  const xml = new XMLSerializer().serializeToString(svg);
+  const blob = new Blob([xml], {type:'image/svg+xml'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='readify_erd_chen.svg'; a.click();
+}
+</script>
+</body>
+</html>
